@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Airline Route Optimizer</title>
+
+  <!-- Load CSS from Flask static folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Leaflet for map display -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="brand">
+        <h1>Airline Route Optimizer</h1>
+        <p class="tagline">Find, compare and score flight routes — quickly.</p>
+      </div>
+      <div class="spark-link">
+        <a href="/spark-ui/" target="_blank" rel="noopener">Open Spark Web UI</a>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel controls" aria-labelledby="controls-heading">
+        <h2 id="controls-heading">Route Search</h2>
+        <p class="muted">Choose source and destination airports then run the optimizer.</p>
+
+        <div class="form-row">
+          <label for="src">Source</label>
+          <select id="src" aria-label="Source airport"></select>
+        </div>
+
+        <div class="form-row">
+          <label for="dst">Destination</label>
+          <select id="dst" aria-label="Destination airport"></select>
+        </div>
+
+        <div class="form-row actions">
+          <button id="go" class="primary">Find Best Routes</button>
+          <button id="clear" class="secondary">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel results" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <div class="results-body">
+          <div id="status-line" class="status muted">No results yet</div>
+          <div id="spinner" class="spinner" aria-hidden="true"></div>
+          <div id="out" class="results-output" role="status"></div>
+          <div id="map" aria-hidden="false"></div>
+        </div>
+      </section>
+
+      <section class="panel spark" aria-labelledby="spark-heading">
+        <h2 id="spark-heading">Spark Dashboard</h2>
+        <p class="muted">Inspect Spark applications, jobs, stages, executors and storage.</p>
+
+        <div class="form-row">
+          <label for="spark-apps">Application</label>
+          <select id="spark-apps"></select>
+          <button id="spark-refresh" class="secondary">Refresh</button>
+        </div>
+
+        <div id="spark-status" class="muted">Loading...</div>
+
+        <div class="spark-grid">
+          <div>
+            <h3>Jobs</h3>
+            <div id="spark-jobs" class="spark-list">(no data)</div>
+          </div>
+          <div>
+            <h3>Stages</h3>
+            <div id="spark-stages" class="spark-list">(no data)</div>
+          </div>
+          <div>
+            <h3>Executors</h3>
+            <div id="spark-executors" class="spark-list">(no data)</div>
+          </div>
+          <div>
+            <h3>Storage (RDD)</h3>
+            <div id="spark-storage" class="spark-list">(no data)</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Airports array injected from Flask into JS -->
+  <script>
+    const airports = {{ airports|tojson }};
+    const airports_meta = {{ airports_meta|tojson }};
+  </script>
+
+  <!-- Leaflet script -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Load JS from Flask static folder -->
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
